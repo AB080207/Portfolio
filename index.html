@@ -23,10 +23,23 @@
   <link href="css/resume.min.css" rel="stylesheet">
 
   <style>
-  #sideNav .nav-link.active {
-    color: white !important;
-    opacity: 1 !important;
-    font-weight: 800;
+    #sideNav .nav-link.active {
+      color: white !important;
+      opacity: 1 !important;
+      font-weight: 800;
+    }
+
+    #sideNav .dropdown-toggle.active {
+      color: rgba(255, 255, 255, 0.5) !important;
+    }
+
+    #sideNav .dropdown-toggle.active .projects-label {
+      color: white !important;
+      font-weight: 800;
+    }
+
+    #sideNav .dropdown-toggle::after {
+      color: rgba(255, 255, 255, 0.5) !important;
     }
   </style>
 
@@ -58,7 +71,7 @@
         <li class="nav-item">
           <!-- The main button that expands the menu -->
           <a class="nav-link dropdown-toggle" data-toggle="collapse" href="#projectsSubmenu" role="button" aria-expanded="false" aria-controls="projectsSubmenu">
-            Projects
+            <span class="projects-label">Projects</span>
           </a>
           <!-- The actual sub-links that slide down vertically -->
           <div class="collapse" id="projectsSubmenu">
@@ -336,37 +349,39 @@
   <!-- Plugin JavaScript -->
   <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
 
+
   <!-- Custom scripts for this template -->
-  <script src="js/resume.min.js">
+    <script src="js/resume.min.js"></script>
+
+    <script>
       const sections = document.querySelectorAll("section[id]");
-  const navLinks = document.querySelectorAll("#sideNav .nav-link");
+      const navLinks = document.querySelectorAll("#sideNav .nav-link");
 
-  function highlightSection() {
-    let current = "";
+      function highlightSection() {
+        let current = "";
 
-    sections.forEach(section => {
-      if (section.getBoundingClientRect().top <= window.innerHeight / 3) {
-        current = section.id;
+        sections.forEach(section => {
+          if (section.getBoundingClientRect().top <= window.innerHeight / 3) {
+            current = section.id;
+          }
+        });
+
+        navLinks.forEach(link => {
+          link.classList.toggle(
+            "active",
+            link.getAttribute("href") === "#" + current
+          );
+        });
+
+        const projectSections = ["mock-paper", "pad-lab", "conpam-lab"];
+
+        document.querySelector('a[href="#projectsSubmenu"]')
+          .classList.toggle("active", projectSections.includes(current));
       }
-    });
 
-    navLinks.forEach(link => {
-      link.classList.remove("active");
-
-      if (link.getAttribute("href") === "#" + current) {
-        link.classList.add("active");
-
-        if (link.closest("#projectsSubmenu")) {
-          document.querySelector('a[href="#projectsSubmenu"]')
-            .classList.add("active");
-        }
-      }
-    });
-  }
-
-  window.addEventListener("scroll", highlightSection);
-  window.addEventListener("resize", highlightSection);
-  window.addEventListener("load", highlightSection);
-  </script>
+      window.addEventListener("scroll", highlightSection);
+      window.addEventListener("resize", highlightSection);
+      window.addEventListener("load", highlightSection);
+</script>
 </body>
 </html>
